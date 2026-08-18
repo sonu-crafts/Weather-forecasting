@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AeroCast - Premium real-time weather dashboard">
+    <title>AeroCast | Live Weather Intelligence</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ambient" aria-hidden="true">
+        <div class="sun-glow"></div>
+        <div class="cloud cloud-a"></div>
+        <div class="cloud cloud-b"></div>
+        <div class="stars"></div>
+    </div>
+
+    <header class="topbar">
+        <a href="#" class="brand">
+            <span class="brand-orb">✦</span>
+            <span>
+                <strong>AEROCAST</strong>
+                <small>LIVE WEATHER INTELLIGENCE</small>
+            </span>
+        </a>
+
+        <div class="top-actions">
+            <span class="api-status"><i></i> LIVE API</span>
+            <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">☾</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">REAL-TIME ATMOSPHERIC DATA</p>
+                <h1>Weather,<br><span>reimagined.</span></h1>
+                <p class="hero-copy">
+                    Search any city and explore live temperature, humidity,
+                    wind, pressure and atmospheric conditions through a
+                    cinematic 3D dashboard.
+                </p>
+            </div>
+
+            <div class="weather-orb" aria-hidden="true">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="weather-core">☀</div>
+            </div>
+        </section>
+
+        <section class="search-panel glass">
+            <form id="searchForm">
+                <div class="search-icon">⌕</div>
+                <input
+                    id="cityInput"
+                    type="search"
+                    placeholder="Search a city — e.g. Delhi, London, Tokyo"
+                    autocomplete="off"
+                    aria-label="Search city">
+                <button type="submit" id="searchBtn">
+                    <span>Explore</span>
+                    <b>→</b>
+                </button>
+            </form>
+
+            <div class="quick-searches">
+                <span>QUICK SEARCH</span>
+                <button type="button" data-city="New Delhi">New Delhi</button>
+                <button type="button" data-city="Mumbai">Mumbai</button>
+                <button type="button" data-city="London">London</button>
+                <button type="button" data-city="Tokyo">Tokyo</button>
+            </div>
+        </section>
+
+        <div id="errorBox" class="error-box" role="alert"></div>
+
+        <section id="loading" class="loading glass" aria-live="polite">
+            <div class="loader"></div>
+            <div>
+                <strong>Reading atmosphere...</strong>
+                <span>Fetching live coordinates and weather data</span>
+            </div>
+        </section>
+
+        <section id="dashboard" class="dashboard">
+
+            <article class="location-card glass">
+                <div class="location-head">
+                    <div>
+                        <p class="panel-label">CURRENT LOCATION</p>
+                        <h2 id="cityName">New Delhi</h2>
+                        <p id="locationMeta">India</p>
+                    </div>
+                    <span id="weatherIcon" class="weather-icon">☀</span>
+                </div>
+
+                <div class="temperature">
+                    <span id="temperature">--</span><sup>°C</sup>
+                </div>
+
+                <p id="weatherDescription" class="condition">Loading condition...</p>
+
+                <div class="minmax">
+                    <span>Feels like <b id="feelsLike">--°</b></span>
+                    <span>Visibility <b id="visibility">-- km</b></span>
+                </div>
+            </article>
+
+            <article class="metric-card glass">
+                <div class="metric-icon">◒</div>
+                <p>HUMIDITY</p>
+                <strong><span id="humidity">--</span><small>%</small></strong>
+                <div class="metric-bar"><i id="humidityBar"></i></div>
+            </article>
+
+            <article class="metric-card glass">
+                <div class="metric-icon">〰</div>
+                <p>WIND SPEED</p>
+                <strong><span id="wind">--</span><small> km/h</small></strong>
+                <div class="wind-visual"><i id="windBar"></i></div>
+            </article>
+
+            <article class="metric-card glass">
+                <div class="metric-icon">⌁</div>
+                <p>PRESSURE</p>
+                <strong><span id="pressure">--</span><small> hPa</small></strong>
+                <div class="pressure-scale"><i></i></div>
+            </article>
+
+            <article class="metric-card glass">
+                <div class="metric-icon">◐</div>
+                <p>PRECIPITATION</p>
+                <strong><span id="rain">--</span><small> mm</small></strong>
+                <div class="rain-dots"><i></i><i></i><i></i><i></i><i></i></div>
+            </article>
+
+            <article class="forecast-card glass">
+                <div class="card-heading">
+                    <div>
+                        <p class="panel-label">NEXT 5 DAYS</p>
+                        <h3>Forecast horizon</h3>
+                    </div>
+                    <span id="updatedAt">Updated --</span>
+                </div>
+
+                <div id="forecast" class="forecast-list"></div>
+            </article>
+
+        </section>
+
+        <footer>
+            <span>AEROCAST / WEATHER INTELLIGENCE</span>
+            <span>FETCH API · ASYNC/AWAIT · REST · JSON</span>
+        </footer>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
